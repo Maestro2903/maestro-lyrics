@@ -94,10 +94,10 @@ final class AppSettings: ObservableObject {
         didSet { d.set(Array(disabledDisplays).map(Int.init), forKey: "disabledDisplays") }
     }
 
-    // Maestro's own colours: white words on blue, pink behind them.
-    static let defaultLyric = "#FFB3E2"
-    static let defaultHighlight = "#0038FF"
-    static let defaultSecondary = "#B79CFF"
+    // Maestro's own colours: white on red, cream around it.
+    static let defaultLyric = "#F6ECD9"
+    static let defaultHighlight = "#E03C1F"
+    static let defaultSecondary = "#B5AA96"
 
     /// Font for the floating window: same face, capped so three stacked rows
     /// fit inside the small panel instead of being clipped.

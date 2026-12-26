@@ -66,11 +66,10 @@ The clock and password field are drawn on the same level as the wallpaper, so da
 
 ## The pictures
 
-They are drawn by the app's own views, with made-up words:
+They are recorded from the app's own views, singing made-up words. This writes a folder of frames for each, which `img2webp` joins:
 
 ```bash
 ./fetch-assets.sh
 MAESTRO_PICTURES=pictures swift test --filter PictureTests
+img2webp -loop 0 -lossy -q 72 -d 50 pictures/fisheye/*.png -o docs/styles/fisheye.webp
 ```
-
-Ship and the floating player are 3D and glass, so they need screen recording permission to come out right.
