@@ -446,7 +446,7 @@ private struct KineticWord: View {
     }
 
     private var textColor: Color {
-        if showsSlab { return cutouts ? .black : .white }
+        if showsSlab { return cutouts ? .black : palette.highlight.ink }
         if active { return .white }
         switch plan.rest {
         case .lyric: return palette.lyric

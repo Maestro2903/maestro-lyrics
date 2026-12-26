@@ -85,11 +85,16 @@ enum WordInterpolator {
         var last = text.startIndex
 
         tokenizer.enumerateTokens(in: text.startIndex..<text.endIndex) { range, _ in
-            // Attach any separator characters (spaces, punctuation) to the previous word.
-            if range.lowerBound > last, !pieces.isEmpty {
-                pieces[pieces.count - 1] += String(text[last..<range.lowerBound])
+            // What sits between two words goes with the one it touches: in
+            // `said, "come` the comma is said's and the quote is come's.
+            var word = range.lowerBound
+            if range.lowerBound > last {
+                let gap = text[last..<range.lowerBound]
+                if let space = gap.lastIndex(where: \.isWhitespace) { word = gap.index(after: space) }
+                if pieces.isEmpty { word = text.startIndex }
+                else { pieces[pieces.count - 1] += String(text[last..<word]) }
             }
-            pieces.append(String(text[range]))
+            pieces.append(String(text[word..<range.upperBound]))
             last = range.upperBound
             return true
         }

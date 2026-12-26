@@ -15,10 +15,18 @@ struct RansomText: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
-            ForEach(Array(text.enumerated()), id: \.offset) { idx, ch in
+            ForEach(Array(Self.cuttable(text).enumerated()), id: \.offset) { idx, ch in
                 glyph(ch, index: idx)
             }
         }
+    }
+
+    /// Every cutting is as tall as a letter, so a comma or a quote mark would
+    /// shout. They are left off the ends of a word; ? and ! are worth shouting.
+    static func cuttable(_ word: String) -> String {
+        let quiet = CharacterSet(charactersIn: ",.;:\"“”„«»")
+        let bare = word.trimmingCharacters(in: quiet)
+        return bare.isEmpty ? word : bare
     }
 
     @ViewBuilder

@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Maestro
 
@@ -58,6 +59,25 @@ final class LyricsTests: XCTestCase {
         XCTAssertEqual(words.first?.startMs, 0)
         XCTAssertLessThanOrEqual(words.last!.endMs, 3000)
         for (a, b) in zip(words, words.dropFirst()) { XCTAssertLessThanOrEqual(a.startMs, b.startMs) }
+    }
+
+    func testPunctuationStaysWithItsWord() {
+        let line = LyricLine(startMs: 0, endMs: 3000, text: "\"well,\" she said, \"come on\"", words: [])
+        let words = WordInterpolator.interpolate(Lyrics(lines: [line], wordByWord: false)).lines[0].words.map(\.text)
+        XCTAssertEqual(words, ["\"well,\" ", "she ", "said, ", "\"come ", "on\""])
+    }
+
+    func testPaperLettersLeaveOutPunctuation() {
+        XCTAssertEqual(RansomText.cuttable("SAID,"), "SAID")
+        XCTAssertEqual(RansomText.cuttable("\"COME"), "COME")
+        XCTAssertEqual(RansomText.cuttable("DON'T"), "DON'T")
+        XCTAssertEqual(RansomText.cuttable("WHY?"), "WHY?")
+        XCTAssertEqual(RansomText.cuttable("..."), "...")
+    }
+
+    func testTheSungWordCanBeReadOnItsStrip() {
+        for pale in ["#FFFFFF", "#F6ECD9", "#BFDBFF", "#F2C230"] { XCTAssertEqual(Color(hex: pale).ink, .black, pale) }
+        for deep in ["#E03C1F", "#1B1A17", "#D2276F", "#0038FF"] { XCTAssertEqual(Color(hex: deep).ink, .white, deep) }
     }
 
     // MARK: finding the right song

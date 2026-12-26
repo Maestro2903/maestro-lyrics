@@ -214,7 +214,7 @@ struct WordStack: View {
             // Cutouts are photographs, not glyphs: no outer tint. RansomText sets
             // its own colour for characters that have no cutout.
             .foregroundStyle(style.usesCutouts ? Color.primary
-                                               : (isActive ? Color.white : color(for: offset)))
+                                               : (isActive ? palette.highlight.ink : color(for: offset)))
             .padding(.horizontal, showSlab(isActive) ? (style.usesCutouts ? 10 : 14) : 0)
             .padding(.vertical, showSlab(isActive) ? (style.usesCutouts ? 6 : 2) : 0)
             .background {
@@ -305,6 +305,14 @@ extension Color {
                   red: Double((v >> 16) & 0xFF) / 255,
                   green: Double((v >> 8) & 0xFF) / 255,
                   blue: Double(v & 0xFF) / 255)
+    }
+    /// Black or white, whichever can be read on this colour. Album art gives
+    /// pale highlights too, and white words vanish on those.
+    var ink: Color {
+        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return .white }
+        func linear(_ v: CGFloat) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        let light = 0.2126 * linear(c.redComponent) + 0.7152 * linear(c.greenComponent) + 0.0722 * linear(c.blueComponent)
+        return light > 0.45 ? .black : .white
     }
     /// Hex string for an NSColor-backed value.
     static func hexString(_ c: NSColor) -> String {
