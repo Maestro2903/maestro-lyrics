@@ -1,0 +1,10 @@
+.build/
+*.app/
+.DS_Store
+
+# Third-party letter images, downloaded by fetch-assets.sh
+Resources/ransom/cutouts/
+Resources/ransom/manifest.json
+
+# Notes for my own tools
+CLAUDE.md
